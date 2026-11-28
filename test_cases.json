@@ -1,0 +1,62 @@
+{
+  "purpose": "Manual integration smoke tests for HerBody. These examples are not a statistically representative evaluation set.",
+  "important_notes": [
+    "Do not treat the model's ranking score as a calibrated probability.",
+    "The final acceptance threshold/policy has not been validated.",
+    "There is no separate mixed-emotion category in the agreed user experience.",
+    "For an uncertain Other description, ask the woman to choose one of the eight moods manually or rewrite her description.",
+    "Predefined mood selections bypass AI classification."
+  ],
+  "cases": [
+    {
+      "id": "clear_anxiety_01",
+      "input_type": "Other",
+      "description": "I cannot stop worrying about what might happen tomorrow.",
+      "expected_mood_if_accepted": "Anxiety",
+      "expected_backend_behavior": "Run classifier; apply the agreed acceptance policy before saving."
+    },
+    {
+      "id": "clear_loneliness_01",
+      "input_type": "Other",
+      "description": "I feel alone even when I am surrounded by people.",
+      "expected_mood_if_accepted": "Loneliness",
+      "expected_backend_behavior": "Run classifier; apply the agreed acceptance policy before saving."
+    },
+    {
+      "id": "clear_gratitude_01",
+      "input_type": "Other",
+      "description": "I am thankful for the support my family gives me.",
+      "expected_mood_if_accepted": "Gratitude",
+      "expected_backend_behavior": "Run classifier; apply the agreed acceptance policy before saving."
+    },
+    {
+      "id": "ordinary_activity_01",
+      "input_type": "Other",
+      "description": "I went shopping with my sister yesterday.",
+      "expected_mood_if_accepted": null,
+      "expected_backend_behavior": "Do not assume the model can detect that this is non-emotional. If the result is judged uncertain under the agreed policy, ask the woman to choose a mood or rewrite."
+    },
+    {
+      "id": "ordinary_activity_02",
+      "input_type": "Other",
+      "description": "I attended three lectures at university today.",
+      "expected_mood_if_accepted": null,
+      "expected_backend_behavior": "Use as a limitation test. Do not claim reliable non-emotional detection."
+    },
+    {
+      "id": "unclear_description_01",
+      "input_type": "Other",
+      "description": "I don't know how I feel today.",
+      "expected_mood_if_accepted": null,
+      "expected_backend_behavior": "Should be reviewed under the uncertainty policy; offer manual mood selection or rewriting."
+    },
+    {
+      "id": "manual_predefined_mood_01",
+      "input_type": "Predefined",
+      "selected_mood": "Anxiety",
+      "description": null,
+      "expected_mood_if_accepted": "Anxiety",
+      "expected_backend_behavior": "Save the selected predefined mood directly. Do not call the AI model."
+    }
+  ]
+}
