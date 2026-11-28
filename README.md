@@ -4,7 +4,7 @@
 - `AI_Classification_Code.py`: reusable BART-MNLI inference wrapper.
 - `mood_categories.py`: exact Version 2 candidate descriptions and mood mapping.
 - `test_cases.json`: small manual integration test set.
-- `HerBody_AI_Backend_Handoff.pdf`: backend workflow and API handoff for Liliana.
+- `HerBody_AI_Backend_Handoff.pdf`: backend workflow and API handoff for the backend team.
 
 ## Setup
 Create a Python environment, then install:
@@ -27,7 +27,7 @@ The first run downloads the pretrained model. Load the classifier once at servic
 Express should call the Python inference service from the backend. Do not call the model from the browser, and do not expose secrets to the frontend.
 
 ## Important: acceptance policy is not finalized
-This code returns the best-matching mood plus the top score, second score, and margin. It deliberately returns `decision: "pending_acceptance_policy"` because the project has not validated a production uncertainty threshold. Liliana and the AI owner must agree on and test that policy before the backend automatically saves AI-classified moods.
+This code returns the best-matching mood plus the top score, second score, and margin. It deliberately returns `decision: "pending_acceptance_policy"` because the project has not validated a production uncertainty threshold. The backend team and AI owner must agree on and test that policy before the backend automatically saves AI-classified moods.
 
 For an uncertain result, do not create a check-in. Ask the woman to select one of the eight predefined moods manually or rewrite her description. If she manually selects a predefined mood, save it directly without AI.
 
